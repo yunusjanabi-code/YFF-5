@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC Komponent Guide</title>
+<style>
+body{font-family:Arial, sans-serif;background:#f4f6f8;margin:0;padding:0}
+header{background:#1f2937;color:white;padding:20px;text-align:center}
+.container{max-width:900px;margin:auto;padding:20px}
+.card{background:white;padding:20px;margin:20px 0;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
+button{padding:12px 20px;border:none;border-radius:8px;margin:5px;cursor:pointer;background:#2563eb;color:white;font-size:16px}
+button:hover{background:#1d4ed8}
+.result{margin-top:20px;padding:15px;background:#eef2ff;border-radius:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>PC Komponent Guide</h1>
+<p>Velg hvilken type PC du trenger</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>Velg brukerklasse</h2>
+<button onclick="showSpec('basis')">Basis-PC (kontor)</button>
+<button onclick="showSpec('photo')">PC til fotografer</button>
+<button onclick="showSpec('media')">PC til media-avdeling</button>
+
+<div id="result" class="result"></div>
+</div>
+</div>
+
+<script>
+function showSpec(type){
+let text="";
+
+if(type==='basis'){
+text=`<h3>Basis-PC</h3>
+<ul>
+<li><b>CPU:</b> Intel Core i5 / Ryzen 5</li>
+<li><b>RAM:</b> 16 GB</li>
+<li><b>Lagring:</b> 512 GB SSD</li>
+<li><b>GPU:</b> Integrert grafikk</li>
+<li><b>Nettverk:</b> Wi-Fi + Ethernet</li>
+<li><b>Passer fordi:</b> Gir rask oppstart og stabil ytelse til Office, Teams og vanlig kontorarbeid.</li>
+</ul>`;
+}
+
+if(type==='photo'){
+text=`<h3>PC til fotografer</h3>
+<ul>
+<li><b>CPU:</b> Intel Core i7 / Ryzen 7</li>
+<li><b>RAM:</b> 32 GB</li>
+<li><b>Lagring:</b> 1 TB NVMe SSD</li>
+<li><b>GPU:</b> NVIDIA RTX 4060</li>
+<li><b>Nettverk:</b> Wi-Fi 6 + Ethernet</li>
+<li><b>Passer fordi:</b> Høy RAM og rask SSD gjør bildebehandling i Photoshop og Lightroom mye raskere.</li>
+</ul>`;
+}
+
+if(type==='media'){
+text=`<h3>PC til media-avdeling</h3>
+<ul>
+<li><b>CPU:</b> Intel Core i9 / Ryzen 9</li>
+<li><b>RAM:</b> 64 GB</li>
+<li><b>Lagring:</b> 2 TB NVMe SSD</li>
+<li><b>GPU:</b> NVIDIA RTX 4070 eller bedre</li>
+<li><b>Nettverk:</b> Ethernet + Wi-Fi 6</li>
+<li><b>Passer fordi:</b> Kraftig CPU og GPU gir god ytelse til videoredigering og livestreaming.</li>
+</ul>`;
+}
+
+document.getElementById("result").innerHTML=text;
+}
+</script>
+
+</body>
+</html>
